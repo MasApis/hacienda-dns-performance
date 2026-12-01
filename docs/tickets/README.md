@@ -7,7 +7,7 @@ Sistem pelacakan P12–P15. Setiap ticket memuat sub-ticket bernomor agar seluru
 | ID | Judul | Pertemuan | Status | Bukti utama | Dependensi |
 |---|---|---|---|---|---|
 | [P12](P12_DATA_COLLECTION.md) | Pengumpulan Data, Cleaning, dan Statistik Deskriptif | 12 | **DONE** | `data/raw/dns_data.csv`, `docs/audit_cleaning.txt`, `notebooks/analisis_probstat.ipynb` | — |
-| [P13](P13_EDA_VISUALIZATION.md) | Exploratory Data Analysis dan Visualisasi | 13 | **TODO** | belum tersedia | P12 |
+| [P13](P13_EDA_VISUALIZATION.md) | Exploratory Data Analysis dan Visualisasi | 13 | **DONE** | `notebooks/analisis_eda_p13.ipynb`, `docs/DRAFT_HASIL_P13.md` | P12 |
 | [P14](P14_PROBABILITY_INFERENCE.md) | Simulasi Probabilitas dan Inferensi Statistik | 14 | **TODO** | belum tersedia | P13 |
 | [P15](P15_FINAL_ANALYSIS.md) | Korelasi, Regresi, dan Finalisasi | 15 | **TODO** | belum tersedia | P14 |
 
@@ -17,7 +17,7 @@ Sistem pelacakan P12–P15. Setiap ticket memuat sub-ticket bernomor agar seluru
 - `DONE` — bukti diperiksa dan acceptance criteria terpenuhi.
 - `BLOCKED` — ada ketergantungan/keputusan yang belum terselesaikan.
 
-P12 dinyatakan **DONE**: 10 dari 10 sub-ticket selesai, termasuk logbook dan uji keterulangan notebook. Lihat detail di ticket.
+P12 dinyatakan **DONE**: 10 dari 10 sub-ticket selesai, termasuk logbook dan uji keterulangan notebook. P13 juga **DONE**: 10 dari 10 sub-ticket selesai; notebook tahap kedua memuat tiga visualisasi dan interpretasinya, serta draft hasil tersedia. Lihat detail di ticket masing-masing.
 
 ## Aturan pembaruan
 
@@ -32,7 +32,7 @@ P12 dinyatakan **DONE**: 10 dari 10 sub-ticket selesai, termasuk logbook dan uji
 | Pertemuan | Luaran wajib panduan | Bukti di repository |
 |---|---|---|
 | P12 | Topik, rumusan masalah, tujuan, variabel, dataset asli + cleaned, statistik deskriptif, notebook tahap 1 | `docs/METODOLOGI.md`, `docs/Revisi_Rancangan_Penelitian_dan_Metodologi_Hacienda_Del_Part.docx`, `data/raw/dns_data.csv`, `data/processed/`, `notebooks/analisis_probstat.ipynb` |
-| P13 | ≥3 visualisasi, interpretasi tiap grafik, identifikasi distribusi & outlier, notebook tahap 2, draft hasil | belum tersedia |
+| P13 | ≥3 visualisasi, interpretasi tiap grafik, identifikasi distribusi & outlier, notebook tahap 2, draft hasil | `notebooks/analisis_eda_p13.ipynb`, `docs/DRAFT_HASIL_P13.md` |
 | P14 | Distribusi & simulasi, estimasi, uji hipotesis α=0,05, notebook tahap 3, presentasi kemajuan (30 Nov–4 Des 2026) | belum tersedia |
 | P15 | Korelasi Pearson, regresi, artikel, laporan PDF, presentasi akhir (7–11 Des 2026), README reproduksi, kelengkapan luaran | belum tersedia |
 

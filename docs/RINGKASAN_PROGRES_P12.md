@@ -1,8 +1,8 @@
-# Ringkasan Progres Pertemuan 12 — Hacienda Del Part
+# Ringkasan Progres Pertemuan 12–13 — Hacienda Del Part
 
 **Penelitian:** Analisis Perbandingan Waktu Resolusi DNS pada Resolver Google, Cloudflare, dan ISP Berdasarkan Pendekatan Probabilitas dan Statistika  
-**Tanggal ringkasan:** 24 November 2026  
-**Posisi aktual:** Seluruh pekerjaan teknis P12 selesai dan diverifikasi terhadap file: 600 observasi utama terkumpul, cleaning diaudit tanpa penghapusan baris, statistik deskriptif dan notebook tahap pertama tersedia. Logbook hasil pengukuran telah diisi. Yang tersisa: seluruh luaran P13–P15.
+**Tanggal ringkasan:** 1 Desember 2026
+**Posisi aktual:** P12 dan P13 selesai dan diverifikasi terhadap file: 600 observasi utama terkumpul, cleaning diaudit tanpa penghapusan baris, statistik deskriptif, notebook tahap pertama, EDA, tiga visualisasi, dan draft hasil tersedia. Yang tersisa: seluruh luaran P14–P15.
 
 Sumber kebenaran metode: [`METODOLOGI.md`](METODOLOGI.md). Status pekerjaan: [`tickets/README.md`](tickets/README.md).
 
@@ -76,9 +76,16 @@ Tabel lengkap including jumlah, minimum, maksimum, varians, standar deviasi, Q1�
 | Logbook hasil pengukuran | Selesai | `docs/LOGBOOK_PENGUMPULAN_DATA_HACIENDA.xlsx` |
 | Dokumentasi README/RINGKASAN/ticket | Selesai | `README.md`, file ini, `docs/tickets/` |
 | Uji keterulangan notebook (P12-10) | Selesai | `notebooks/analisis_probstat.ipynb` (hash CSV identik) |
-| P13 EDA & visualisasi | **Belum dimulai** | — |
+| P13 EDA & visualisasi | **Selesai** | `notebooks/analisis_eda_p13.ipynb`, `docs/DRAFT_HASIL_P13.md` |
 | P14 probabilitas & inferensi | **Belum dimulai** | — |
 | P15 korelasi, regresi, finalisasi | **Belum dimulai** | — |
+
+### Hasil P13
+
+- Notebook tahap kedua `notebooks/analisis_eda_p13.ipynb` berhasil dijalankan dari root repository: 6 sel kode berurutan, tanpa error, dengan tiga visualisasi inline (histogram, boxplot, scatter).
+- Keenam kelompok resolver×kondisi memiliki skewness positif 3,593–4,572. Aturan 1,5×IQR menandai 92 kandidat outlier; seluruhnya di atas batas kelompok dan tidak ada yang dihapus.
+- Scatter RTT menggunakan 30 agregat resolver×putaran dari rata-rata query `ulang` berstatus `ok`, bukan 600 baris. Interpretasi grafik dan draft hasil ada di `docs/DRAFT_HASIL_P13.md`.
+- Validasi lokal dijalankan menggunakan Python 3.13 karena Python 3.12.3 yang tercatat sebagai runtime proyek tidak tersedia pada mesin ini. Dependency analisis mengikuti versi yang tercantum di `requirements.txt`; runtime validasi ini bukan perubahan atas rancangan runtime proyek.
 
 Collector **tidak boleh dijalankan ulang**: output mode append akan menambah baris ke `data/raw/dns_data.csv`. Perbaikan `ROOT` notebook dan penghapusan cell kosong (P12-10) selesai; notebook terverifikasi dari root maupun folder `notebooks/`.
 

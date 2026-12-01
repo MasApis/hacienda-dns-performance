@@ -2,7 +2,7 @@
 
 **Judul:** Analisis Perbandingan Waktu Resolusi DNS pada Resolver Google, Cloudflare, dan ISP Berdasarkan Pendekatan Probabilitas dan Statistika  
 **Subtema:** Network Performance Analysis · **Mata kuliah:** Probabilitas dan Statistika (INF12107)  
-**Status per 24 November 2026:** Pertemuan 12 selesai dan terverifikasi — 600 observasi terkumpul, cleaning diaudit, statistik deskriptif tersedia. P13–P15 belum dikerjakan.
+**Status per 1 Desember 2026:** Pertemuan 12 dan 13 selesai — 600 observasi terkumpul, cleaning diaudit, statistik deskriptif serta EDA dengan tiga visualisasi tersedia. P14–P15 belum dikerjakan.
 
 Panduan kerja agent: [`AGENTS.md`](AGENTS.md) · Metodologi kanonik: [`docs/METODOLOGI.md`](docs/METODOLOGI.md) · Progres: [`docs/RINGKASAN_PROGRES_P12.md`](docs/RINGKASAN_PROGRES_P12.md) · Ticket: [`docs/tickets/`](docs/tickets/README.md)
 
@@ -49,10 +49,13 @@ hacienda-dns/
 │       ├── dataset_analisis_utama.csv          # 300 baris `ulang` + `ok`
 │       ├── statistik_query_ulang.csv
 │       └── statistik_query_acak.csv
-├── notebooks/analisis_probstat.ipynb
+├── notebooks/
+│   ├── analisis_probstat.ipynb     # notebook tahap pertama (P12)
+│   └── analisis_eda_p13.ipynb      # EDA dan visualisasi (P13)
 └── docs/
     ├── METODOLOGI.md
     ├── RINGKASAN_PROGRES_P12.md
+    ├── DRAFT_HASIL_P13.md
     ├── audit_cleaning.txt
     ├── LOGBOOK_PENGUMPULAN_DATA_HACIENDA.xlsx
     ├── Revisi_Rancangan_Penelitian_dan_Metodologi_Hacienda_Del_Part.docx
@@ -90,6 +93,14 @@ cd notebooks && jupyter notebook analisis_probstat.ipynb
 
 Penentuan `ROOT` toleran terhadap direktori eksekusi (P12-10 selesai): notebook dapat dijalankan dari root repository maupun dari folder `notebooks/`.
 
+Notebook EDA P13 dapat dijalankan dari root repository atau folder `notebooks/` dengan kernel Python yang memiliki dependency dari `requirements.txt`:
+
+```bash
+jupyter notebook notebooks/analisis_eda_p13.ipynb
+```
+
+Notebook memuat output tiga grafik. Penghitungan outlier hanya menandai data; notebook tidak menulis atau mengubah dataset.
+
 ## Hasil P12 — dataset utama (terverifikasi)
 
 `data/raw/dns_data.csv`: 600 baris, 12 kolom, 0 missing, 0 duplikasi kunci, 0 nilai `waktu_ms`/`rtt_ms` non-positif. Status: **300 `ok`, 270 `nxdomain`, 30 `noanswer`**. Seluruh 30 `noanswer` berasal dari subdomain acak `github.com` (respons NODATA yang sah).
@@ -111,16 +122,18 @@ Median pada `ulang`: 10,566 / 10,648 / 10,685 ms. Statistik lengkap (jumlah, min
 
 `data/pilot/dns_pilot.csv`, 24 November 2026 ≈00.48 WIB, `run_id=9e5e799b056e`: 60 observasi, 1 putaran, status 30 `ok` / 27 `nxdomain` / 3 `noanswer`. `dns_pilot_validasi.csv` (`run_id=dc54ebc8b8c7`) berisi 60 observasi dengan komposisi sama. Keduanya tidak digabung ke dataset utama dan tidak dipakai untuk kesimpulan.
 
-## Rencana dan ticket
+## Status pertemuan dan ticket
 
 | Pertemuan | Fokus | Status tiket |
 |---|---|---|
 | P12 | Pengumpulan, cleaning, statistik deskriptif | DONE |
-| P13 | EDA, ≥3 visualisasi, outlier, notebook tahap 2 | TODO |
+| P13 | EDA, ≥3 visualisasi, outlier, notebook tahap 2 | DONE |
 | P14 | Distribusi, simulasi, uji hipotesis α=0,05, presentasi kemajuan (30 Nov–4 Des 2026) | TODO |
 | P15 | Korelasi/regresi pada unit agregat n=30, artikel, laporan PDF, presentasi akhir (7–11 Des 2026), reproduksi | TODO |
 
-Detail 40 sub-ticket ada di [`docs/tickets/README.md`](docs/tickets/README.md). Pekerjaan P13 baru dimulai setelah persetujuan terpisah.
+P13 menghasilkan histogram per resolver dan kondisi, boxplot per kondisi, serta scatter RTT terhadap rata-rata query `ulang`+`ok` pada 30 agregat resolver×putaran. Keenam kelompok menunjukkan skewness positif (3,593–4,572); aturan 1,5×IQR menandai 92 kandidat outlier yang seluruhnya berada di atas batas kelompok dan tetap dipertahankan. Dataset raw dan notebook P12 tidak diubah. Lihat [`notebooks/analisis_eda_p13.ipynb`](notebooks/analisis_eda_p13.ipynb) dan [`docs/DRAFT_HASIL_P13.md`](docs/DRAFT_HASIL_P13.md).
+
+Detail 40 sub-ticket ada di [`docs/tickets/README.md`](docs/tickets/README.md). P14 dan P15 masih menunggu pengerjaan.
 
 ## Etika dan reproduksibilitas
 
