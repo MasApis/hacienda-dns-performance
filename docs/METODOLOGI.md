@@ -85,7 +85,7 @@ Seluruh 30 baris `noanswer` berasal dari subdomain acak `github.com` (NODATA wil
 4. RTT digunakan ulang dalam satu putaran. Korelasi/regresi pada level baris adalah pseudo-replikasi; pakai agregat resolver×putaran (n=30) atau metode yang memperhitungkan dependensi, dan nyatakan n yang dipakai.
 5. Distribusi `waktu_ms` berekor panjang (median ~10,6 ms, maksimum 127,4 ms pada `ulang`; maksimum 289,9 ms pada `acak`). Mean mudah dipengaruhi outlier; sertakan median, kuartil, dan identifikasi outlier.
 6. Satu perangkat, satu jaringan, satu sesi. Generalisasi lintas waktu/jaringan tidak didukung.
-7. Belum ada uji hipotesis. Pernyataan "Google rata-rata terendah pada dataset ini" adalah temuan deskriptif, bukan bukti keunggulan umum.
+7. P14 menguji perbedaan peringkat durasi antarresolver dengan blok putaran. Ketiga uji gagal menolak H0 pada α = 0,05 setelah koreksi Holm. Peringkat rata-rata deskriptif terbatas pada sesi pengamatan. Lihat [draf hasil P14](DRAFT_HASIL_P14.md).
 
 ## 8. Rencana analisis lanjutan
 
