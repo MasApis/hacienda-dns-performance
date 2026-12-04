@@ -8,7 +8,7 @@ Panduan kerja agent: [`AGENTS.md`](AGENTS.md) · Metodologi kanonik: [`docs/METO
 
 ## Gambaran penelitian
 
-Penelitian kuantitatif komparatif dengan pengukuran berulang pada **satu laptop, satu jaringan Wi-Fi, satu sesi**. Objek: tiga resolver DNS, dua kondisi query, 10 putaran, 10 domain.
+Penelitian kuantitatif komparatif dengan pengukuran berulang pada **satu laptop, satu jaringan Wi-Fi, satu sesi**. Objek: tiga resolver DNS, dua kondisi query, 10 putaran, 10 domain. 
 
 | Label CSV | Resolver | Alamat IP |
 |---|---|---|
