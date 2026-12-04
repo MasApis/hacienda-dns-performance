@@ -131,7 +131,7 @@ Median pada `ulang`: 10,566 / 10,648 / 10,685 ms. Statistik lengkap (jumlah, min
 |---|---|---|
 | P12 | Pengumpulan, cleaning, statistik deskriptif | DONE |
 | P13 | EDA, ≥3 visualisasi, outlier, notebook tahap 2 | DONE |
-| P14 | Distribusi, simulasi, uji hipotesis α=0,05, presentasi kemajuan (30 Nov–4 Des 2026) | IN PROGRESS |
+| P14 | Distribusi, simulasi, uji hipotesis α=0,05, presentasi kemajuan (30 Nov–4 Des 2026) | DONE |
 | P15 | Korelasi/regresi pada unit agregat n=30, artikel, laporan PDF, presentasi akhir (7–11 Des 2026), reproduksi | TODO |
 
 P13 menghasilkan histogram per resolver dan kondisi, boxplot per kondisi, serta scatter RTT terhadap rata-rata query `ulang`+`ok` pada 30 agregat resolver×putaran. Keenam kelompok menunjukkan skewness positif (3,593–4,572); aturan 1,5×IQR menandai 92 kandidat outlier yang seluruhnya berada di atas batas kelompok dan tetap dipertahankan. Dataset raw dan notebook P12 tidak diubah. Lihat [`notebooks/analisis_eda_p13.ipynb`](notebooks/analisis_eda_p13.ipynb) dan [`docs/DRAFT_HASIL_P13.md`](docs/DRAFT_HASIL_P13.md).
