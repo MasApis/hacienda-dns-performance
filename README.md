@@ -136,6 +136,12 @@ Median pada `ulang`: 10,566 / 10,648 / 10,685 ms. Statistik lengkap (jumlah, min
 
 P13 menghasilkan histogram per resolver dan kondisi, boxplot per kondisi, serta scatter RTT terhadap rata-rata query `ulang`+`ok` pada 30 agregat resolver×putaran. Keenam kelompok menunjukkan skewness positif (3,593–4,572); aturan 1,5×IQR menandai 92 kandidat outlier yang seluruhnya berada di atas batas kelompok dan tetap dipertahankan. Dataset raw dan notebook P12 tidak diubah. Lihat [`notebooks/analisis_eda_p13.ipynb`](notebooks/analisis_eda_p13.ipynb) dan [`docs/DRAFT_HASIL_P13.md`](docs/DRAFT_HASIL_P13.md).
 
+### Kesimpulan P14
+
+Pada ambang ilustratif 20 ms, proporsi respons di bawah ambang berkisar **90–95%** untuk query `ulang` berstatus OK dan **79–82%** untuk query `acak` yang mencakup NXDOMAIN dan NoAnswer. Perbedaan proporsi ini mencerminkan prosedur query sekaligus jenis respons. Lognormal memiliki AIC terendah pada sembilan kelompok analisis, tetapi peluang dari simulasi masih berbeda dari proporsi empiris.
+
+Ketiga uji Friedman berbasis 10 blok putaran **gagal menolak H0** setelah koreksi Holm (semua p terkoreksi = 1,000 pada α = 0,05). Bukti dari satu sesi pada satu jaringan belum cukup untuk menyimpulkan perbedaan peringkat durasi antarresolver.
+
 Jalankan [notebook P14](notebooks/analisis_probabilitas_p14.ipynb) dari root atau folder `notebooks/` dengan kernel yang memiliki dependency proyek. Notebook membaca dataset cleaned dan menampilkan output tanpa menulis CSV. Lihat [draf hasil P14](docs/DRAFT_HASIL_P14.md), [presentasi kemajuan](docs/PRESENTASI_KEMAJUAN_P14.pptx), dan [indeks tiket](docs/tickets/README.md).
 
 ## Etika dan reproduksibilitas
