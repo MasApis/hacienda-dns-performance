@@ -2,7 +2,7 @@
 
 **Judul:** Analisis Perbandingan Waktu Resolusi DNS pada Resolver Google, Cloudflare, dan ISP Berdasarkan Pendekatan Probabilitas dan Statistika  
 **Subtema:** Network Performance Analysis · **Mata kuliah:** Probabilitas dan Statistika (INF12107)  
-**Status per 4 Desember 2026:** Pertemuan 12 dan 13 selesai. Analisis dan slide P14 tersedia. Catatan masukan dosen masih menunggu, dan analisis P15 belum dikerjakan.
+**Status per 7 Desember 2026:** Pertemuan 12–14 selesai. P15-01 s.d. P15-06 dan P15-08 selesai (notebook korelasi/regresi, pembahasan, kesimpulan, draf artikel, laporan akhir, README reproduksi). **P15-07 presentasi akhir DITUNDA atas permintaan user.** Masukan dosen dari presentasi kemajuan (P14-10) masih belum diterima dan tetap BLOCKED.
 
 Panduan kerja agent: [`AGENTS.md`](AGENTS.md) · Metodologi kanonik: [`docs/METODOLOGI.md`](docs/METODOLOGI.md) · Progres: [`docs/RINGKASAN_PROGRES_P12.md`](docs/RINGKASAN_PROGRES_P12.md) · Ticket: [`docs/tickets/`](docs/tickets/README.md)
 
@@ -52,13 +52,19 @@ hacienda-dns/
 ├── notebooks/
 │   ├── analisis_probstat.ipynb     # notebook tahap pertama (P12)
 │   ├── analisis_eda_p13.ipynb      # EDA dan visualisasi (P13)
-│   └── analisis_probabilitas_p14.ipynb # Simulasi dan inferensi (P14)
+│   ├── analisis_probabilitas_p14.ipynb # Simulasi dan inferensi (P14)
+│   └── analisis_korelasi_regresi_p15.ipynb # Korelasi dan regresi (P15)
 └── docs/
     ├── METODOLOGI.md
     ├── RINGKASAN_PROGRES_P12.md
     ├── DRAFT_HASIL_P13.md
     ├── DRAFT_HASIL_P14.md
+    ├── DRAFT_PEMBAHASAN_KESIMPULAN_P15.md
+    ├── laporan_project.docx        # laporan akhir, dapat diedit (P15-06)
+    ├── laporan_project.pdf         # laporan akhir (P15-06)
     ├── PRESENTASI_KEMAJUAN_P14.pptx
+    ├── presentasi_kemajuan.pdf     # presentasi kemajuan, PDF (P14)
+    ├── CHECKLIST_PENYERAHAN_P15.md # pemeriksaan kelengkapan (P15-10)
     ├── audit_cleaning.txt
     ├── LOGBOOK_PENGUMPULAN_DATA_HACIENDA.xlsx
     ├── Revisi_Rancangan_Penelitian_dan_Metodologi_Hacienda_Del_Part.docx
@@ -131,8 +137,8 @@ Median pada `ulang`: 10,566 / 10,648 / 10,685 ms. Statistik lengkap (jumlah, min
 |---|---|---|
 | P12 | Pengumpulan, cleaning, statistik deskriptif | DONE |
 | P13 | EDA, ≥3 visualisasi, outlier, notebook tahap 2 | DONE |
-| P14 | Distribusi, simulasi, uji hipotesis α=0,05, presentasi kemajuan (30 Nov–4 Des 2026) | DONE |
-| P15 | Korelasi/regresi pada unit agregat n=30, artikel, laporan PDF, presentasi akhir (7–11 Des 2026), reproduksi | TODO |
+| P14 | Distribusi, simulasi, uji hipotesis α=0,05, presentasi kemajuan (30 Nov–4 Des 2026) | DONE, kecuali P14-10 (BLOCKED — masukan dosen belum diterima) |
+| P15 | Korelasi/regresi pada unit agregat n=30, artikel, laporan PDF, reproduksi | P15-01 s.d. P15-06, P15-08 DONE; P15-07 DITUNDA atas permintaan user (7 Des 2026); P15-09/10 menyusul setelah laporan diverifikasi |
 
 P13 menghasilkan histogram per resolver dan kondisi, boxplot per kondisi, serta scatter RTT terhadap rata-rata query `ulang`+`ok` pada 30 agregat resolver×putaran. Keenam kelompok menunjukkan skewness positif (3,593–4,572); aturan 1,5×IQR menandai 92 kandidat outlier yang seluruhnya berada di atas batas kelompok dan tetap dipertahankan. Dataset raw dan notebook P12 tidak diubah. Lihat [`notebooks/analisis_eda_p13.ipynb`](notebooks/analisis_eda_p13.ipynb) dan [`docs/DRAFT_HASIL_P13.md`](docs/DRAFT_HASIL_P13.md).
 
@@ -143,6 +149,10 @@ Pada ambang ilustratif 20 ms, proporsi respons di bawah ambang berkisar **90–9
 Ketiga uji Friedman berbasis 10 blok putaran **gagal menolak H0** setelah koreksi Holm (semua p terkoreksi = 1,000 pada α = 0,05). Bukti dari satu sesi pada satu jaringan belum cukup untuk menyimpulkan perbedaan peringkat durasi antarresolver.
 
 Jalankan [notebook P14](notebooks/analisis_probabilitas_p14.ipynb) dari root atau folder `notebooks/` dengan kernel yang memiliki dependency proyek. Notebook membaca dataset cleaned dan menampilkan output tanpa menulis CSV. Lihat [draf hasil P14](docs/DRAFT_HASIL_P14.md), [presentasi kemajuan](docs/PRESENTASI_KEMAJUAN_P14.pptx), dan [indeks tiket](docs/tickets/README.md).
+
+### Kesimpulan P15
+
+Pada unit agregat resolver×putaran (n=30, query `ulang`+`ok`), korelasi Pearson antara RTT ICMP dan rata-rata waktu resolusi adalah **r = 0,019 (p = 0,922)**, dan model regresi linear sederhana **Y = 15,10 + 0,02X** menghasilkan **R² = 0,0003**: RTT hampir tidak menjelaskan variasi waktu resolusi pada sesi ini. Korelasi Spearman ρ = −0,009 (p = 0,962) memberi kesimpulan yang sama. Pembahasan dan kesimpulan lengkap ada di [`docs/DRAFT_PEMBAHASAN_KESIMPULAN_P15.md`](docs/DRAFT_PEMBAHASAN_KESIMPULAN_P15.md); draf artikel di `docs/draft_artikel_ilmiah.docx` (disalin ke paket penyerahan `03_ARTIKEL/`); laporan akhir di [`docs/laporan_project.pdf`](docs/laporan_project.pdf) (22 halaman, Bab 1–6 + Daftar Pustaka + Lampiran A–B). Jalankan [notebook P15](notebooks/analisis_korelasi_regresi_p15.ipynb) untuk menghitung ulang korelasi dan regresi dari `data/processed/dataset_cleaned.csv`. Presentasi akhir (P15-07) ditunda atas permintaan user, sehingga paket penyerahan untuk sementara hanya berisi presentasi kemajuan.
 
 ## Etika dan reproduksibilitas
 
